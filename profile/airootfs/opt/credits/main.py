@@ -1,4 +1,3 @@
-#!/usr/bin/env python3
 import os
 import sys
 
@@ -25,45 +24,45 @@ ACCENT = "#0096FF"
 ACCENT_HOVER = "#007ACC"
 
 LIGHT_THEME = {
-    "bg": "#ffffff",
-    "fg": "#1a1a1a",
-    "muted_fg": "#6b7280",
-    "sidebar_bg": "#ffffff",
-    "sidebar_border": "#ffffff",
-    "card_bg": "#f4f5fa",
-    "card_hover": "#eceeff",
-    "divider": "#ececf3",
-    "button_fg": "#3a3a3a",
-    "button_active_bg": "#eceeff",
-    "accent": ACCENT,
-    "accent_hover": ACCENT_HOVER,
-    "switch_off": "#9a9dab",
-    "switch_off_border": "#7d808f",
+    "bg": "#edf2f7",
+    "fg": "#172033",
+    "muted_fg": "#748095",
+    "sidebar_bg": "rgba(255, 255, 255, 220)",
+    "sidebar_border": "#dce4ee",
+    "card_bg": "rgba(255, 255, 255, 190)",
+    "card_hover": "rgba(255, 255, 255, 255)",
+    "divider": "#e2e8f0",
+    "button_fg": "#526078",
+    "button_active_bg": "#e8f2fc",
+    "accent": "#1689d4",
+    "accent_hover": "#0874ba",
+    "switch_off": "#bdc7d4",
+    "switch_off_border": "#aeb9c8",
 }
 
 DARK_THEME = {
-    "bg": "#15161c",
-    "fg": "#f2f2f5",
-    "muted_fg": "#9a9aa5",
-    "sidebar_bg": "#15161c",
-    "sidebar_border": "#15161c",
-    "card_bg": "#20212b",
-    "card_hover": "#262838",
-    "divider": "#2a2b35",
-    "button_fg": "#d8d8e0",
-    "button_active_bg": "#262838",
-    "accent": ACCENT,
-    "accent_hover": ACCENT_HOVER,
-    "switch_off": "#565866",
-    "switch_off_border": "#71727f",
+    "bg": "#0d1420",
+    "fg": "#edf4fc",
+    "muted_fg": "#93a1b5",
+    "sidebar_bg": "rgba(24, 34, 49, 230)",
+    "sidebar_border": "#2b394c",
+    "card_bg": "rgba(29, 42, 59, 220)",
+    "card_hover": "rgba(39, 56, 76, 245)",
+    "divider": "#29384b",
+    "button_fg": "#b8c5d6",
+    "button_active_bg": "rgba(44, 68, 91, 220)",
+    "accent": "#5ab8ef",
+    "accent_hover": "#3699d3",
+    "switch_off": "#4b5b70",
+    "switch_off_border": "#66768a",
 }
 
 # ---------------------------------------------------------------------------
 # Credits
 # ---------------------------------------------------------------------------
 MAIN_DEVELOPER = "Jxstaboy"
-LEAD_DEVELOPERS = ["nevskydev", "redstonecoredev"]
-DEVELOPERS = ["xren229", "quoc_baoz", "yuiop74931"]
+LEAD_DEVELOPERS = ["nevskydev"]
+DEVELOPERS = ["xren229", "quoc_baoz", "yuiop74931", "okno1234__51550"]
 
 # ---------------------------------------------------------------------------
 # Support links
@@ -72,7 +71,7 @@ SUPPORT_LINKS = [
     ("github.png", "Main Repository", "https://github.com/MuliOS-dev/MuliOS-Arch"),
     ("github.png", "Organisation", "https://github.com/MuliOS-dev"),
     ("github.png", "Issues", "https://github.com/MuliOS-dev/MuliOS-Arch/issues"),
-    ("discord.png", "Discord", "https://discord.gg/3FzUdGbWMf"),
+    ("discord.png", "Discord", "https://discord.gg/BUrDmvg9CW"),
 ]
 
 
@@ -216,24 +215,8 @@ class ClickableCard(QFrame):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("MuliOS Credits and Support")
-
-        # Start at a comfortable size, but never larger than the
-        # available screen. The window remains fully resizable.
-        screen = QApplication.primaryScreen().availableGeometry()
-
-        default_width = min(1100, max(760, screen.width() - 80))
-        default_height = min(700, max(520, screen.height() - 100))
-
-        self.resize(
-            default_width,
-            default_height,
-        )
-
-        self.setMinimumSize(
-            700,
-            480,
-        )
+        self.setWindowTitle("MuliOS · Credits and Support")
+        self.setFixedSize(1180, 760)
 
         self.theme = DARK_THEME
         self.chips = []
@@ -244,17 +227,18 @@ class MainWindow(QMainWindow):
         self.setCentralWidget(central)
 
         root_layout = QHBoxLayout(central)
-        root_layout.setContentsMargins(0, 0, 0, 0)
-        root_layout.setSpacing(0)
+        root_layout.setContentsMargins(14, 14, 14, 14)
+        root_layout.setSpacing(14)
 
         root_layout.addWidget(self._build_sidebar())
 
         self.divider = QFrame()
         self.divider.setObjectName("divider")
-        self.divider.setFixedWidth(1)
+        self.divider.setFixedWidth(0)
         root_layout.addWidget(self.divider)
 
         self.stack = QStackedWidget()
+        self.stack.setObjectName("contentSurface")
         self.stack.addWidget(self._build_credits_page())
         self.stack.addWidget(self._build_support_page())
         root_layout.addWidget(self.stack, 1)
@@ -282,7 +266,7 @@ class MainWindow(QMainWindow):
     def _build_sidebar(self):
         sidebar = QFrame()
         sidebar.setObjectName("sidebar")
-        sidebar.setFixedWidth(230)
+        sidebar.setFixedWidth(214)
 
         layout = QVBoxLayout(sidebar)
         layout.setContentsMargins(0, 0, 0, 0)
@@ -290,7 +274,7 @@ class MainWindow(QMainWindow):
 
         brand_row = QWidget()
         brand_layout = QHBoxLayout(brand_row)
-        brand_layout.setContentsMargins(18, 22, 18, 18)
+        brand_layout.setContentsMargins(18, 20, 18, 20)
         self.brand_label = QLabel("MuliOS")
         self.brand_label.setObjectName("brand")
         brand_layout.addWidget(self.brand_label)
@@ -375,7 +359,7 @@ class MainWindow(QMainWindow):
         content = QWidget()
         content.setObjectName("creditsContent")
         layout = QVBoxLayout(content)
-        layout.setContentsMargins(60, 48, 60, 40)
+        layout.setContentsMargins(52, 38, 52, 36)
         layout.setSpacing(0)
 
         self.logo_label = QLabel()
@@ -407,7 +391,7 @@ class MainWindow(QMainWindow):
         layout.addWidget(self._make_chip(MAIN_DEVELOPER), alignment=Qt.AlignCenter)
 
         layout.addSpacing(30)
-        layout.addWidget(self._make_section_title("Lead Developers"))
+        layout.addWidget(self._make_section_title("Lead Developer"))
         layout.addSpacing(14)
         layout.addWidget(self._make_row(LEAD_DEVELOPERS), alignment=Qt.AlignCenter)
 
@@ -488,22 +472,45 @@ class MainWindow(QMainWindow):
 
     def apply_theme(self, theme):
         self.theme = theme
-        self.theme_caption.setText("Dark mode")
+        self.theme_caption.setText("Dark mode" if theme is DARK_THEME else "Light mode")
         qss = f"""
-        QMainWindow, QWidget {{
+        QMainWindow {{
             background: {theme['bg']};
+            color: {theme['fg']};
+        }}
+        QWidget {{
             color: {theme['fg']};
         }}
         QFrame#sidebar {{
             background: {theme['sidebar_bg']};
+            border: 1px solid {theme['sidebar_border']};
+            border-radius: 18px;
+        }}
+        QStackedWidget#contentSurface {{
+            background: {theme['sidebar_bg']};
+            border: 1px solid {theme['sidebar_border']};
+            border-radius: 18px;
         }}
         QFrame#divider {{
-            background: {theme['sidebar_border']};
+            background: transparent;
             border: none;
         }}
         QFrame#hDivider {{
             background: {theme['divider']};
             border: none;
+        }}
+        QScrollBar:vertical {{
+            width: 7px;
+            background: transparent;
+            margin: 8px 4px 8px 0;
+        }}
+        QScrollBar::handle:vertical {{
+            min-height: 32px;
+            background: {theme['divider']};
+            border-radius: 3px;
+        }}
+        QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {{
+            height: 0px;
         }}
         QLabel#brand {{
             color: {theme['accent']};
@@ -514,8 +521,8 @@ class MainWindow(QMainWindow):
         QPushButton#navButton {{
             text-align: left;
             padding: 0px 16px;
-            border: none;
-            border-radius: 8px;
+            border: 1px solid transparent;
+            border-radius: 11px;
             background: transparent;
             color: {theme['button_fg']};
             font-size: 13px;
@@ -525,6 +532,7 @@ class MainWindow(QMainWindow):
         }}
         QPushButton#navButton:checked {{
             background: {theme['button_active_bg']};
+            border: 1px solid {theme['divider']};
             color: {theme['accent']};
             font-weight: 700;
         }}
@@ -536,7 +544,7 @@ class MainWindow(QMainWindow):
         QLabel#pageTitle {{
             background: transparent;
             color: {theme['fg']};
-            font-size: 24px;
+            font-size: 26px;
             font-weight: 700;
         }}
         QLabel#subtitle {{
@@ -552,17 +560,20 @@ class MainWindow(QMainWindow):
         }}
         QLabel#chip {{
             background: {theme['card_bg']};
+            border: 1px solid {theme['divider']};
             color: {theme['fg']};
-            border-radius: 8px;
+            border-radius: 10px;
             padding: 9px 22px;
             font-size: 13px;
         }}
         QFrame#linkCard {{
             background: {theme['card_bg']};
-            border-radius: 10px;
+            border: 1px solid {theme['divider']};
+            border-radius: 13px;
         }}
         QFrame#linkCard:hover {{
             background: {theme['card_hover']};
+            border-color: {theme['accent']};
         }}
         QWidget#cardText {{
             background: transparent;
